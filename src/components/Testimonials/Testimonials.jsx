@@ -18,14 +18,11 @@ const Testimonials = () => {
   },[tLength]);
 
   useEffect(() => {
-    const timerId = setInterval(() => {
-      nextTestimonials();
-    }, 5000);
+    // Give each testimonial five seconds, including after manual navigation.
+    const timerId = setTimeout(nextTestimonials, 5000);
 
-    return () => {
-      clearInterval(timerId);
-    };
-  }, [selected]);
+    return () => clearTimeout(timerId);
+  }, [nextTestimonials, selected]);
 
   return (
     <div className="testimonials" id="testimonials">

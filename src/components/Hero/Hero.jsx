@@ -87,7 +87,7 @@ const Hero = () => {
           <span>116 bpm</span>
         </motion.div>
 
-        <img src={hero_image} alt="image of a personal trainer" className="hero-image" />
+        <img src={hero_image} alt="Athlete tying his shoelaces" className="hero-image" />
 
         <motion.img 
           initial={{ right: "17.6rem" }}
@@ -103,7 +103,7 @@ const Hero = () => {
           whileInView={{ right: "44.8rem" }}
           transition={ transition } 
           className="calories">
-          <img src={Calories} alt="image of a fictional calorie graph"/>
+          <img src={Calories} alt=""/>
 
           <div>
             <span>Calories Burned</span>
