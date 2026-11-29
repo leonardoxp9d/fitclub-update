@@ -16,6 +16,7 @@ const menuItems = [
 const Header = () => {
   const [menuOpened, setMenuOpened] = useState(false);
   const [isCompact, setIsCompact] = useState(() => window.matchMedia(menuBreakpoint).matches);
+  const [isHamburgerVisible, setIsHamburgerVisible] = useState(false);
   const [activeSection, setActiveSection] = useState(menuItems[0].id);
   const headerRef = useRef(null);
   const menuRef = useRef(null);
@@ -23,6 +24,7 @@ const Header = () => {
 
   useEffect(() => {
     const viewport = window.matchMedia(menuBreakpoint);
+    const toggleButton = toggleRef.current;
     const sections = menuItems.map(({ id }) => document.getElementById(id)).filter(Boolean);
     let frame;
 
@@ -62,7 +64,14 @@ const Header = () => {
     window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
     window.addEventListener('resize', scheduleSectionUpdate);
 
-    const resizeObserver = new ResizeObserver(scheduleSectionUpdate);
+    const resizeObserver = new ResizeObserver((entries) => {
+      const toggleBox = entries.find(({ target }) => target === toggleButton)?.contentRect;
+      if (toggleBox) {
+        setIsHamburgerVisible(toggleBox.width > 0 && toggleBox.height > 0);
+      }
+      scheduleSectionUpdate();
+    });
+    resizeObserver.observe(toggleButton);
     resizeObserver.observe(headerRef.current);
     sections.forEach((section) => resizeObserver.observe(section));
     updateActiveSection();
@@ -149,7 +158,7 @@ const Header = () => {
               const isActive = id === activeSection;
 
               return (
-                <li key={id} className={isActive ? 'is-active' : undefined}>
+                <li key={id} className={isHamburgerVisible && isActive ? 'is-active' : undefined}>
                   <a
                     href={`#${id}`}
                     aria-current={isActive ? 'location' : undefined}
